@@ -13,6 +13,15 @@ The program writes exactly that one line to ``entry.txt``. Standard
 library only; deterministic; no network, no randomness, no clock, so
 every run writes identical bytes.
 
+Revision history: R1 is the duel champion. Six candidates were
+duelled pairwise (sim judge: free DeepSeek; the real judge,
+z-ai/glm-5.3-flash, was never called here): C5 won clean two-order
+games against the generic, slogan and trope mocks and against
+candidates C1, C2 and C6, and split the strongest field proxy
+(200-OK read-back) 1-1; the focused re-duel could not run because
+the sim provider returned 502/503 on every attempt. C1's first
+version lost to C5 and was dropped; C4 was the runner-up.
+
 Run ``python3 main.py`` to write the line, or add ``--check`` to only
 validate it and print its size. ``--out-dir DIR`` picks where the file
 lands; without it the program looks at ``MAKEFUN_OUTPUT_DIR``, then at
@@ -59,6 +68,8 @@ def validate_rule(text):
     if len(text) > LIMIT:
         problems.append("entry is %d characters, over the %d limit"
                         % (len(text), LIMIT))
+    if text and text[-1] not in ".!?":
+        problems.append("entry does not end with terminal punctuation")
     try:
         text.encode("utf-8")
     except (UnicodeEncodeError, AttributeError, TypeError):
